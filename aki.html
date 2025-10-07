@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamTV - Your Favorite Shows</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            --dark-color: #212529;
+            --light-color: #f8f9fa;
+            --accent-color: #ff4d4d;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1156&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            margin-bottom: 30px;
+        }
+        
+        .show-card {
+            transition: transform 0.3s;
+            margin-bottom: 20px;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .show-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .category-title {
+            border-left: 4px solid var(--primary-color);
+            padding-left: 10px;
+            margin: 30px 0 20px;
+        }
+        
+        .footer {
+            background-color: var(--dark-color);
+            color: var(--light-color);
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+        
+        .btn-watch {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+        }
+        
+        .btn-watch:hover {
+            background-color: #ff3333;
+            color: white;
+        }
+        
+        .live-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .channel-logo {
+            height: 40px;
+            margin-right: 10px;
+        }
+        
+        .trending-badge {
+            background-color: #ffc107;
+            color: black;
+        }
+        
+        .rating {
+            color: #ffc107;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-tv me-2"></i>StreamTV
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Live TV</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="categoriesDropdown" role="button" data-bs-toggle="dropdown">
+                            Categories
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Drama</a></li>
+                            <li><a class="dropdown-item" href="#">Comedy</a></li>
+                            <li><a class="dropdown-item" href="#">Action</a></li>
+                            <li><a class="dropdown-item" href="#">Documentary</a></li>
+                            <li><a class="dropdown-item" href="#">News</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Movies</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Kids</a>
+                    </li>
+                </ul>
+                <form class="d-flex me-2">
+                    <input class="form-control me-2" type="search" placeholder="Search shows...">
+                    <button class="btn btn-outline-light" type="submit"><i class="fas fa-search"></i></button>
+                </form>
+                <a href="#" class="btn btn-primary"><i class="fas fa-user me-1"></i> Sign In</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold">Stream Your Favorite TV Shows</h1>
+            <p class="lead">Thousands of shows, movies, and live TV channels at your fingertips</p>
+            <div class="mt-4">
+                <button class="btn btn-primary btn-lg me-2"><i class="fas fa-play-circle me-1"></i> Start Watching</button>
+                <button class="btn btn-outline-light btn-lg"><i class="fas fa-info-circle me-1"></i> Learn More</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Featured Shows -->
+        <h2 class="category-title">Featured Shows</h2>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card show-card">
+                    <span class="live-badge">LIVE</span>
+                    <img src="https://images.unsplash.com/photo-1603190287602-65c5c34b08d3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80" class="card-img-top" alt="News Broadcast">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="badge bg-primary me-2">News</span>
+                            <span class="text-muted"><i class="fas fa-clock me-1"></i> 8:00 PM</span>
+                        </div>
+                        <h5 class="card-title">Evening News</h5>
+                        <p class="card-text">Live coverage of today's top stories from around the world.</p>
+                        <a href="#" class="btn btn-watch btn-sm"><i class="fas fa-play me-1"></i> Watch Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card show-card">
+                    <img src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80" class="card-img-top" alt="Nature Documentary">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="badge bg-success me-2">Documentary</span>
+                            <span class="text-muted"><i class="fas fa-clock me-1"></i> 9:00 PM</span>
+                        </div>
+                        <h5 class="card-title">Wild Planet</h5>
+                        <p class="card-text">Explore the wonders of nature in this award-winning documentary series.</p>
+                        <a href="#" class="btn btn-watch btn-sm"><i class="fas fa-play me-1"></i> Watch Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card show-card">
+                    <span class="badge trending-badge position-absolute">TRENDING</span>
+                    <img src="https://images.unsplash.com/photo-1598890777037-a5d0e0c91dc5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80" class="card-img-top" alt="Crime Drama">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="badge bg-danger me-2">Drama</span>
+                            <span class="text-muted"><i class="fas fa-clock me-1"></i> 10:00 PM</span>
+                        </div>
+                        <h5 class="card-title">City Shadows</h5>
+                        <p class="card-text">A gripping crime drama following detectives solving complex cases.</p>
+                        <a href="#" class="btn btn-watch btn-sm"><i class="fas fa-play me-1"></i> Watch Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Live Channels -->
+        <h2 class="category-title">Live Channels</h2>
+        <div class="row">
+            <div class="col-md-3 col-6 mb-4">
+                <div class="card show-card">
+                    <span class="live-badge">LIVE</span>
+                    <img src="https://images.unsplash.com/photo-1572947650440-e57a4e665d2e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=414&q=80" class="card-img-top" alt="Sports Channel">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 30px; height: 30px;">
+                                <i class="fas fa-basketball-ball text-white"></i>
+                            </div>
+                            <h6 class="ms-2 mb-0">Sports 24</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <div class="card show-card">
+                    <span class="live-badge">LIVE</span>
+                    <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=774&q=80" class="card-img-top" alt="Music Channel">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="bg-danger rounded-circle d-flex align-items-center justify-content-center" style="width: 30px; height: 30px;">
+                                <i class="fas fa-music text-white"></i>
+                            </div>
+                            <h6 class="ms-2 mb-0">Hit Music</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <div class="card show-card">
+                    <span class="live-badge">LIVE</span>
+                    <img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80" class="card-img-top" alt="News Channel">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="bg-info rounded-circle d-flex align-items-center justify-content-center" style="width: 30px; height: 30px;">
+                                <i class="fas fa-newspaper text-white"></i>
+                            </div>
+                            <h6 class="ms-2 mb-0">World News</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <div class="card show-card">
+                    <span class="live-badge">LIVE</span>
+                    <img src="https://images.unsplash.com/photo-1560419015-7c427e8ae5ba?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80" class="card-img-top" alt="Movie Channel">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="bg-warning rounded-circle d-flex align-items-center justify-content-center" style="width: 30px; height: 30px;">
+                                <i class="fas fa-film text-white"></i>
+                            </div>
+                            <h6 class="ms-2 mb-0">Classic Movies</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Popular Shows -->
+        <h2 class="category-title">Popular Shows</h2>
+        <div class="row">
+            <div class="col-md-2 col-6 mb-4">
+                <div class="card show-card">
+                    <img src="https://images.unsplash.com/photo-1598880940080-ff9a298f5626?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=415&q=80" class="card-img-top" alt="Show 1">
+                    <div class="card-body p-2">
+                        <h6 class="card-title mb-0">The Last Frontier</h6>
+                        <small class="text-muted">Action</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2 col-6 mb-4">
+                <div class="card show-card">
+                    <img src="https://images.unsplash.com/photo-1551884831-bbf3cdc6469e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=387&q=80" class="card-img-top" alt="Show 2">
+                    <div class="card-body p-2">
+                        <h6 class="card-title mb-0">Comedy Hour</h6>
+                        <small class="text-muted">Comedy</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2 col-6 mb-4">
+                <div class="card show-card">
+                    <img src="https://images.unsplash.com/photo-1550684376-efcbd6e3f031?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80" class="card-img-top" alt="Show 3">
+                    <div class="card-body p-2">
+                        <h6 class="card-title mb-0">Mystery Lane</h6>
+                        <small class="text-muted">Mystery</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2 col-6 mb-4">
+                <div class="card show-card">
+                    <img src="https://images.unsplash.com/photo-1542204165-65bf26472b9b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=774&q=80" class="card-img-top" alt="Show 4">
+                    <div class="card-body p-2">
+                        <h6 class="card-title mb-0">Sci-Fi World</h6>
+                        <small class="text-muted">Science Fiction</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2 col-6 mb-4">
+                <div class="card show-card">
+                    <img src="httpsimages.unsplash.com/photo-1535016120720-40c646be5580?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80" class="card-img-top" alt="Show 5">
+                    <div class="card-body p-2">
+                        <h6 class="card-title mb-0">Romance Tonight</h6>
+                        <small class="text-muted">Romance</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2 col-6 mb-4">
+                <div class="card show-card">
+                    <img src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80" class="card-img-top" alt="Show 6">
+                    <div class="card-body p-2">
+                        <h6 class="card-title mb-0">Cooking Masters</h6>
+                        <small class="text-muted">Food</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upcoming Events -->
+        <h2 class="category-title">Upcoming Events</h2>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card mb-4">
+                    <div class="row g-0">
+                        <div class="col-md-4">
+                            <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80" class="img-fluid rounded-start" alt="Sports Event">
+                        </div>
+                        <div class="col-md-8">
+                            <div class="card-body">
+                                <span class="badge bg-danger mb-2">LIVE SPORTS</span>
+                                <h4 class="card-title">Championship Finals</h4>
+                                <p class="card-text">Watch the live broadcast of the championship finals this Sunday at 7 PM EST.</p>
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-calendar-alt me-2 text-primary"></i>
+                                    <span class="me-3">Sunday, 8:00 PM</span>
+                                    <i class="fas fa-bell me-2 text-primary"></i>
+                                    <span>Set Reminder</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <h5>StreamTV</h5>
+                    <p>Your favorite TV shows, movies, and live channels all in one place. Stream anytime, anywhere.</p>
+                    <div class="d-flex">
+                        <a href="#" class="me-2 text-light"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#" class="me-2 text-light"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="me-2 text-light"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="text-light"><i class="fab fa-youtube fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Categories</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-light">Drama</a></li>
+                        <li><a href="#" class="text-light">Comedy</a></li>
+                        <li><a href="#" class="text-light">Action</a></li>
+                        <li><a href="#" class="text-light">Documentary</a></li>
+                        <li><a href="#" class="text-light">News</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Navigation</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-light">Home</a></li>
+                        <li><a href="#" class="text-light">Live TV</a></li>
+                        <li><a href="#" class="text-light">Movies</a></li>
+                        <li><a href="#" class="text-light">Kids</a></li>
+                        <li><a href="#" class="text-light">My List</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Get the App</h5>
+                    <p>Download our app for the best streaming experience.</p>
+                    <div class="d-flex">
+                        <a href="#" class="me-2"><img src="https://via.placeholder.com/120x40/0d6efd/ffffff?text=App+Store" alt="App Store" class="img-fluid"></a>
+                        <a href="#"><img src="https://via.placeholder.com/120x40/0d6efd/ffffff?text=Google+Play" alt="Google Play" class="img-fluid"></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-light">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">© 2023 StreamTV. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-light me-3">Privacy Policy</a>
+                    <a href="#" class="text-light me-3">Terms of Service</a>
+                    <a href="#" class="text-light">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
